@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunpure Med – Premium Surgical Absorbent Cotton</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d2137;
+    --teal: #0a7e7e;
+    --teal-light: #12a3a3;
+    --cream: #f7f4ef;
+    --white: #ffffff;
+    --gray: #6b7280;
+    --gray-light: #f1f5f9;
+    --border: #e2e8f0;
+    --gold: #c9a84c;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--navy);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 999;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.08); }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--teal), var(--navy));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 20px;
+  }
+  .nav-logo-text { line-height: 1.1; }
+  .nav-logo-text strong {
+    display: block; font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--navy);
+  }
+  .nav-logo-text span {
+    font-size: .68rem; color: var(--teal); font-weight: 500;
+    text-transform: uppercase; letter-spacing: .04em;
+  }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--navy); font-size: .88rem;
+    font-weight: 500; transition: color .2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; left: 0; bottom: -3px;
+    width: 0; height: 2px; background: var(--teal);
+    transition: width .25s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--teal); color: white;
+    padding: .55rem 1.3rem; border-radius: 6px;
+    text-decoration: none; font-size: .85rem; font-weight: 600;
+    transition: background .2s, transform .2s;
+  }
+  .nav-cta:hover { background: var(--navy); transform: translateY(-1px); }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; background: none; border: none; padding: 4px;
+  }
+  .hamburger span {
+    width: 24px; height: 2px; background: var(--navy);
+    border-radius: 2px; transition: .3s;
+  }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    background: var(--navy);
+    padding-top: 70px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(10,126,126,.25) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,.08) 0%, transparent 60%);
+  }
+
+  /* cotton pattern */
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .hero-inner {
+    position: relative; z-index: 2;
+    width: 100%; max-width: 1200px; margin: 0 auto;
+    padding: 4rem 5%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(10,126,126,.2); border: 1px solid rgba(10,126,126,.4);
+    color: var(--teal-light); padding: .35rem .9rem; border-radius: 50px;
+    font-size: .8rem; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+    animation: fadeUp .6s ease both;
+  }
+
+  .hero-tag::before { content: '✦'; font-size: .6rem; }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+    color: var(--white); line-height: 1.15;
+    margin-bottom: 1.2rem;
+    animation: fadeUp .7s .1s ease both;
+  }
+
+  h1 em { color: var(--teal-light); font-style: normal; }
+
+  .hero-desc {
+    color: rgba(255,255,255,.7); font-size: 1rem; line-height: 1.75;
+    max-width: 480px; margin-bottom: 2rem;
+    animation: fadeUp .7s .2s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp .7s .3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--teal); color: white;
+    padding: .8rem 2rem; border-radius: 7px;
+    text-decoration: none; font-weight: 600; font-size: .9rem;
+    transition: all .25s;
+    box-shadow: 0 8px 24px rgba(10,126,126,.4);
+  }
+  .btn-primary:hover { background: var(--teal-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,.35); color: white;
+    padding: .8rem 2rem; border-radius: 7px;
+    text-decoration: none; font-weight: 500; font-size: .9rem;
+    transition: all .25s;
+  }
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,.08); }
+
+  /* hero visual */
+  .hero-visual {
+    animation: fadeUp .8s .2s ease both;
+    display: flex; justify-content: center; align-items: center;
+  }
+
+  .hero-card {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 20px;
+    padding: 2.5rem;
+    backdrop-filter: blur(12px);
+    width: 100%; max-width: 380px;
+  }
+
+  .hero-card-icon {
+    width: 70px; height: 70px; border-radius: 16px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; margin-bottom: 1.5rem;
+  }
+
+  .hero-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: white; font-size: 1.25rem; margin-bottom: .5rem;
+  }
+  .hero-card p { color: rgba(255,255,255,.6); font-size: .85rem; line-height: 1.6; margin-bottom: 1.5rem; }
+
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .stat-box {
+    background: rgba(255,255,255,.06); border-radius: 10px;
+    padding: .9rem; text-align: center;
+    border: 1px solid rgba(255,255,255,.08);
+  }
+  .stat-box strong {
+    display: block; font-family: 'Playfair Display', serif;
+    color: var(--teal-light); font-size: 1.5rem;
+  }
+  .stat-box span { color: rgba(255,255,255,.55); font-size: .75rem; }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 90px 5%; }
+
+  .section-label {
+    font-size: .75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .12em;
+    color: var(--teal); margin-bottom: .75rem;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: var(--navy); line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-intro {
+    color: var(--gray); font-size: 1rem; line-height: 1.75;
+    max-width: 600px;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--cream); }
+
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+
+  .about-img {
+    position: relative;
+  }
+
+  .about-img-main {
+    width: 100%; aspect-ratio: 4/3;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    position: relative; overflow: hidden;
+  }
+
+  .about-img-main::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .about-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--white); border-radius: 12px;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,.12);
+    display: flex; gap: .8rem; align-items: center;
+  }
+  .about-badge-icon { font-size: 2rem; }
+  .about-badge-text strong { display: block; color: var(--navy); font-size: .95rem; }
+  .about-badge-text span { font-size: .78rem; color: var(--gray); }
+
+  .about-features { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: .8rem; }
+  .about-features li {
+    display: flex; align-items: flex-start; gap: .75rem;
+    font-size: .92rem; color: var(--gray); line-height: 1.5;
+  }
+  .about-features li::before {
+    content: '✓';
+    min-width: 22px; height: 22px;
+    background: var(--teal); color: white;
+    border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: .7rem; font-weight: 700;
+    margin-top: 1px;
+  }
+
+  /* ── PRODUCTS ── */
+  #products { background: var(--white); }
+
+  .products-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+  }
+
+  .products-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+
+  .product-card {
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 2rem; transition: all .3s;
+    position: relative; overflow: hidden;
+    cursor: default;
+  }
+  .product-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: linear-gradient(90deg, var(--teal), var(--teal-light));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .3s;
+  }
+  .product-card:hover {
+    border-color: var(--teal); transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(10,126,126,.12);
+  }
+  .product-card:hover::before { transform: scaleX(1); }
+
+  .product-icon {
+    width: 54px; height: 54px; border-radius: 12px;
+    background: var(--gray-light); margin-bottom: 1.25rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; transition: background .3s;
+  }
+  .product-card:hover .product-icon { background: rgba(10,126,126,.1); }
+
+  .product-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--navy); margin-bottom: .5rem;
+  }
+  .product-card p { color: var(--gray); font-size: .86rem; line-height: 1.6; margin-bottom: 1rem; }
+
+  .product-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .product-tag {
+    background: var(--gray-light); border-radius: 50px;
+    padding: .25rem .7rem; font-size: .72rem; color: var(--gray);
+    font-weight: 500;
+  }
+
+  /* ── WHY US ── */
+  #why { background: var(--navy); }
+
+  #why h2, #why .section-label { color: white; }
+  #why .section-label { color: var(--teal-light); }
+  #why .section-intro { color: rgba(255,255,255,.6); }
+
+  .why-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem;
+  }
+
+  .why-card {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 14px; padding: 1.75rem;
+    transition: all .3s;
+  }
+  .why-card:hover {
+    background: rgba(10,126,126,.15); border-color: rgba(10,126,126,.4);
+    transform: translateY(-3px);
+  }
+  .why-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .why-card h3 { color: white; font-size: 1rem; font-weight: 600; margin-bottom: .5rem; }
+  .why-card p { color: rgba(255,255,255,.55); font-size: .84rem; line-height: 1.6; }
+
+  /* ── FOUNDER ── */
+  #founder { background: var(--cream); }
+
+  .founder-grid {
+    display: grid; grid-template-columns: 350px 1fr; gap: 5rem; align-items: center;
+  }
+
+  .founder-photo {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(160deg, var(--navy) 0%, var(--teal) 100%);
+    border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem; position: relative;
+  }
+
+  .founder-photo::after {
+    content: '';
+    position: absolute; bottom: -10px; right: -10px;
+    width: 100%; height: 100%;
+    border: 2px solid var(--teal);
+    border-radius: 20px; z-index: -1;
+    opacity: .3;
+  }
+
+  .founder-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--navy); margin-bottom: .3rem;
+  }
+  .founder-role {
+    color: var(--teal); font-weight: 600; font-size: .9rem;
+    text-transform: uppercase; letter-spacing: .08em; margin-bottom: 1.5rem;
+  }
+  .founder-bio { color: var(--gray); line-height: 1.8; font-size: .95rem; margin-bottom: 1.5rem; }
+
+  .founder-values { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .founder-value {
+    background: white; border: 1px solid var(--border);
+    border-radius: 8px; padding: .5rem 1rem;
+    font-size: .82rem; font-weight: 600; color: var(--navy);
+  }
+
+  /* ── QUALITY ── */
+  #quality { background: white; }
+
+  .quality-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+
+  .quality-list { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+  .quality-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.25rem; border-radius: 10px;
+    border: 1px solid var(--border);
+    transition: all .25s;
+  }
+  .quality-item:hover { border-color: var(--teal); background: rgba(10,126,126,.03); }
+  .quality-item-icon {
+    width: 44px; height: 44px; min-width: 44px;
+    background: rgba(10,126,126,.1); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .quality-item h4 { color: var(--navy); font-weight: 600; margin-bottom: .25rem; font-size: .92rem; }
+  .quality-item p { color: var(--gray); font-size: .83rem; line-height: 1.5; }
+
+  .quality-visual {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+    border-radius: 20px; padding: 3rem;
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+
+  .cert-badge {
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+    border-radius: 12px; padding: 1rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    transition: background .3s;
+  }
+  .cert-badge:hover { background: rgba(255,255,255,.18); }
+  .cert-badge-icon { font-size: 2rem; }
+  .cert-badge h4 { color: white; font-weight: 600; font-size: .9rem; }
+  .cert-badge p { color: rgba(255,255,255,.6); font-size: .78rem; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--cream); }
+
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem; }
+  .contact-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .contact-item-icon {
+    width: 44px; height: 44px; min-width: 44px;
+    background: var(--teal); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; color: white;
+  }
+  .contact-item h4 { font-weight: 600; font-size: .9rem; color: var(--navy); margin-bottom: .2rem; }
+  .contact-item p { color: var(--gray); font-size: .87rem; line-height: 1.5; }
+
+  .contact-form {
+    background: white; border-radius: 16px; padding: 2.5rem;
+    box-shadow: 0 4px 32px rgba(0,0,0,.07);
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label {
+    display: block; font-size: .82rem; font-weight: 600;
+    color: var(--navy); margin-bottom: .4rem;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%; padding: .75rem 1rem;
+    border: 1.5px solid var(--border); border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: .88rem;
+    color: var(--navy); background: var(--cream);
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(10,126,126,.1);
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+
+  .btn-submit {
+    width: 100%; background: var(--teal); color: white;
+    padding: .9rem; border-radius: 8px; border: none;
+    font-family: 'DM Sans', sans-serif; font-size: .95rem;
+    font-weight: 700; cursor: pointer; transition: all .25s;
+    box-shadow: 0 6px 20px rgba(10,126,126,.3);
+  }
+  .btn-submit:hover { background: var(--navy); transform: translateY(-1px); }
+
+  /* ── MAP ── */
+  .map-section { background: white; padding: 0 5% 80px; }
+  .map-wrapper {
+    max-width: 1200px; margin: 0 auto;
+    border-radius: 16px; overflow: hidden;
+    box-shadow: 0 4px 32px rgba(0,0,0,.08);
+    height: 340px; background: var(--gray-light);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .map-placeholder {
+    text-align: center; color: var(--gray);
+  }
+  .map-placeholder .map-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .map-placeholder p { font-weight: 500; color: var(--navy); margin-bottom: .3rem; }
+  .map-placeholder span { font-size: .85rem; }
+
+  .map-pin {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  .map-pin-dot {
+    width: 20px; height: 20px; background: var(--teal);
+    border-radius: 50%; margin: 0 auto 8px;
+    box-shadow: 0 0 0 6px rgba(10,126,126,.2), 0 0 0 12px rgba(10,126,126,.1);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 6px rgba(10,126,126,.2), 0 0 0 12px rgba(10,126,126,.1); }
+    50% { box-shadow: 0 0 0 8px rgba(10,126,126,.15), 0 0 0 18px rgba(10,126,126,.07); }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,.65);
+    padding: 4rem 5% 2rem;
+  }
+
+  .footer-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,.08);
+    margin-bottom: 2rem;
+  }
+
+  .footer-brand p { font-size: .88rem; line-height: 1.7; margin-top: 1rem; max-width: 280px; }
+
+  .footer-col h4 {
+    color: white; font-weight: 600; font-size: .88rem;
+    text-transform: uppercase; letter-spacing: .08em;
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .65rem; }
+  .footer-col ul a { color: rgba(255,255,255,.6); text-decoration: none; font-size: .86rem; transition: color .2s; }
+  .footer-col ul a:hover { color: var(--teal-light); }
+
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: .82rem; flex-wrap: wrap; gap: .5rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MOBILE NAV ── */
+  .mobile-menu {
+    display: none; position: fixed; top: 70px; left: 0; right: 0;
+    background: white; padding: 1.5rem 5%;
+    box-shadow: 0 8px 32px rgba(0,0,0,.08);
+    z-index: 998;
+    flex-direction: column; gap: 1rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    text-decoration: none; color: var(--navy); font-weight: 500;
+    padding: .5rem 0; border-bottom: 1px solid var(--border);
+    font-size: .95rem;
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--navy); color: white;
+    padding: 1rem 1.5rem; border-radius: 10px;
+    font-size: .88rem; font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    transform: translateY(80px); opacity: 0;
+    transition: all .4s; z-index: 9999;
+    display: flex; align-items: center; gap: .75rem;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+  #toast span { color: var(--teal-light); font-size: 1.2rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-visual { justify-content: center; }
+    .hero-desc { margin: 0 auto 2rem; }
+    .hero-btns { justify-content: center; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-img { display: none; }
+    .founder-grid { grid-template-columns: 1fr; }
+    .founder-photo { max-width: 250px; aspect-ratio: 1; }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .quality-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+  }
+
+  @media (max-width: 580px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-icon">🧴</div>
+    <div class="nav-logo-text">
+      <strong>Sunpure Med</strong>
+      <span>Premium Medical Cotton</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#quality">Quality</a></li>
+    <li><a href="#founder">Leadership</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Quote</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About Us</a>
+  <a href="#products" onclick="closeMobile()">Products</a>
+  <a href="#quality" onclick="closeMobile()">Quality</a>
+  <a href="#founder" onclick="closeMobile()">Leadership</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Solapur, Maharashtra · Est. in India</div>
+      <h1>Premium Surgical<br><em>Absorbent Cotton</em><br>for Healthcare</h1>
+      <p class="hero-desc">Sunpure Med manufactures high-purity surgical absorbent cotton meeting the most stringent standards for medical and hospital use across India.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">Explore Products</a>
+        <a href="#contact" class="btn-outline">Contact Us</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-icon">🏥</div>
+        <h3>Trusted by Hospitals & Clinics</h3>
+        <p>Supplying premium medical-grade cotton for surgical and clinical needs with consistent quality and purity.</p>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong>100%</strong>
+            <span>Natural Cotton</span>
+          </div>
+          <div class="stat-box">
+            <strong>ISO</strong>
+            <span>Compliant</span>
+          </div>
+          <div class="stat-box">
+            <strong>MIDC</strong>
+            <span>Certified Unit</span>
+          </div>
+          <div class="stat-box">
+            <strong>Pan-IN</strong>
+            <span>Distribution</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img fade-up">
+        <div class="about-img-main">🧴</div>
+        <div class="about-badge">
+          <div class="about-badge-icon">📍</div>
+          <div class="about-badge-text">
+            <strong>Chincholi MIDC</strong>
+            <span>Solapur – 413 255, Maharashtra</span>
+          </div>
+        </div>
+      </div>
+      <div class="fade-up">
+        <div class="section-label">About Sunpure Med</div>
+        <h2>Built on Purity,<br>Driven by Purpose</h2>
+        <p class="section-intro">Sunpure Med is a dedicated manufacturer of premium surgical absorbent cotton designed specifically for medical and hospital use. Operating from the Chincholi MIDC industrial zone in Solapur, Maharashtra, we combine modern manufacturing with rigorous quality standards.</p>
+        <ul class="about-features" style="margin-top:1.5rem">
+          <li>Specialized in surgical-grade absorbent cotton for medical applications</li>
+          <li>Modern manufacturing facility in Chincholi MIDC, Solapur</li>
+          <li>Strict in-process quality checks at every production stage</li>
+          <li>Committed to hygiene, sterility, and consistent product performance</li>
+          <li>Serving hospitals, clinics, and medical suppliers across India</li>
+          <li>Founder-led company with a hands-on quality-first approach</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="container">
+    <div class="products-header">
+      <div>
+        <div class="section-label">Our Products</div>
+        <h2>Medical Cotton Range</h2>
+      </div>
+      <p class="section-intro" style="max-width:340px;">Comprehensive absorbent cotton products tailored for diverse medical and surgical environments.</p>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card fade-up">
+        <div class="product-icon">🩹</div>
+        <h3>Surgical Absorbent Cotton</h3>
+        <p>High-absorbency bleached cotton wool in rolls and folds, ideal for wound dressing, surgical swabs, and general medical use.</p>
+        <div class="product-tags">
+          <span class="product-tag">BPC Grade</span>
+          <span class="product-tag">Non-sterile</span>
+          <span class="product-tag">Rolls / Folds</span>
+        </div>
+      </div>
+
+      <div class="product-card fade-up">
+        <div class="product-icon">🏥</div>
+        <h3>Hospital Cotton Balls</h3>
+        <p>Pre-formed cotton balls made from premium absorbent cotton, used across OT, nursing, and patient care workflows.</p>
+        <div class="product-tags">
+          <span class="product-tag">Uniform Size</span>
+          <span class="product-tag">Bulk Packs</span>
+          <span class="product-tag">Lint-Free</span>
+        </div>
+      </div>
+
+      <div class="product-card fade-up">
+        <div class="product-icon">💊</div>
+        <h3>Pharmacy Cotton</h3>
+        <p>Soft, absorbent cotton suited for pharmaceutical packaging, dispensing, and over-the-counter retail use.</p>
+        <div class="product-tags">
+          <span class="product-tag">Retail Packs</span>
+          <span class="product-tag">Jar / Strip</span>
+          <span class="product-tag">Odour-Free</span>
+        </div>
+      </div>
+
+      <div class="product-card fade-up">
+        <div class="product-icon">🔬</div>
+        <h3>Lab & Diagnostic Cotton</h3>
+        <p>Precision-processed cotton for pathology labs, diagnostic centers, and medical examination purposes.</p>
+        <div class="product-tags">
+          <span class="product-tag">Low Residue</span>
+          <span class="product-tag">Diagnostic Safe</span>
+          <span class="product-tag">Custom Cuts</span>
+        </div>
+      </div>
+
+      <div class="product-card fade-up">
+        <div class="product-icon">🧻</div>
+        <h3>Cotton Rolls (Jumbo)</h3>
+        <p>Large-format cotton rolls for high-volume hospital departments including surgical theatres and ICUs.</p>
+        <div class="product-tags">
+          <span class="product-tag">500g / 1kg</span>
+          <span class="product-tag">Bulk Supply</span>
+          <span class="product-tag">High Ply</span>
+        </div>
+      </div>
+
+      <div class="product-card fade-up">
+        <div class="product-icon">📦</div>
+        <h3>Custom OEM Supply</h3>
+        <p>Private label and OEM cotton supply for distributors, medical device companies, and hospital chains under their brand.</p>
+        <div class="product-tags">
+          <span class="product-tag">Custom Label</span>
+          <span class="product-tag">Bulk Orders</span>
+          <span class="product-tag">Pan-India</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <div class="section-label">Why Sunpure Med</div>
+    <h2 style="color:white;">What Sets Us Apart</h2>
+    <p class="section-intro">We combine manufacturing discipline with an uncompromising focus on product purity and customer trust.</p>
+    <div class="why-grid">
+      <div class="why-card fade-up">
+        <div class="why-icon">🎯</div>
+        <h3>Medical-Grade Purity</h3>
+        <p>Every batch undergoes strict bleaching and cleaning to meet BPC and pharmacopoeial standards for surgical use.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">🏭</div>
+        <h3>MIDC Industrial Unit</h3>
+        <p>Modern facility in Chincholi MIDC, Solapur with hygienic production infrastructure and trained personnel.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">📋</div>
+        <h3>Consistent Quality</h3>
+        <p>Standardized processes ensure every roll, ball, or pack you receive meets the same exacting specifications.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">🤝</div>
+        <h3>Reliable Supply Chain</h3>
+        <p>Dependable production schedules and logistics support for hospitals and distributors across India.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUALITY -->
+<section id="quality">
+  <div class="container">
+    <div class="quality-grid">
+      <div class="fade-up">
+        <div class="section-label">Quality Assurance</div>
+        <h2>Every Step,<br>Every Batch</h2>
+        <p class="section-intro" style="margin-bottom:2rem;">Our quality control covers every stage from raw cotton sourcing to finished product packaging.</p>
+        <ul class="quality-list">
+          <li class="quality-item">
+            <div class="quality-item-icon">🌿</div>
+            <div>
+              <h4>Premium Raw Material Sourcing</h4>
+              <p>Only high-quality natural cotton fibre is procured and inspected before entering production.</p>
+            </div>
+          </li>
+          <li class="quality-item">
+            <div class="quality-item-icon">⚗️</div>
+            <div>
+              <h4>Bleaching & Purification</h4>
+              <p>Multi-stage purification process removes oils, waxes, and impurities to achieve maximum absorbency.</p>
+            </div>
+          </li>
+          <li class="quality-item">
+            <div class="quality-item-icon">🔍</div>
+            <div>
+              <h4>In-Process Testing</h4>
+              <p>Absorbency, whiteness, and fibre quality are tested at every stage of manufacturing.</p>
+            </div>
+          </li>
+          <li class="quality-item">
+            <div class="quality-item-icon">📦</div>
+            <div>
+              <h4>Hygienic Packaging</h4>
+              <p>Products are packed in clean, sealed packaging to maintain integrity during storage and transport.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="quality-visual fade-up">
+        <div style="color:rgba(255,255,255,.7); font-size:.85rem; margin-bottom:1rem; font-weight:600; text-transform:uppercase; letter-spacing:.1em;">Compliance & Standards</div>
+        <div class="cert-badge">
+          <div class="cert-badge-icon">🏆</div>
+          <div>
+            <h4>BPC / IP Compliant</h4>
+            <p>Cotton quality meets British Pharmacopoeia and Indian Pharmacopoeia specifications</p>
+          </div>
+        </div>
+        <div class="cert-badge">
+          <div class="cert-badge-icon">🏭</div>
+          <div>
+            <h4>MIDC Certified Unit</h4>
+            <p>Operating from approved industrial zone with infrastructure and compliance standards</p>
+          </div>
+        </div>
+        <div class="cert-badge">
+          <div class="cert-badge-icon">🧪</div>
+          <div>
+            <h4>Batch Testing</h4>
+            <p>Each production batch tested before dispatch for absorbency, pH, and purity</p>
+          </div>
+        </div>
+        <div class="cert-badge">
+          <div class="cert-badge-icon">✅</div>
+          <div>
+            <h4>Consistent Specifications</h4>
+            <p>Standardized product specs ensure zero variation between orders</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder">
+  <div class="container">
+    <div class="founder-grid">
+      <div class="founder-photo fade-up">👤</div>
+      <div class="fade-up">
+        <div class="section-label">Leadership</div>
+        <div class="founder-name">Keshav Vyas</div>
+        <div class="founder-role">Founder & Managing Director — Sunpure Med</div>
+        <p class="founder-bio">Keshav Vyas established Sunpure Med with a clear vision: to bring reliable, high-quality surgical absorbent cotton to hospitals, clinics, and medical institutions across India. Under his leadership, Sunpure Med has built a reputation for product consistency, operational integrity, and customer trust.</p>
+        <p class="founder-bio">His hands-on approach to manufacturing and quality ensures that every product leaving the Solapur facility meets the expectations of healthcare professionals who depend on it daily.</p>
+        <div class="founder-values">
+          <span class="founder-value">🎯 Quality First</span>
+          <span class="founder-value">🏭 Made in India</span>
+          <span class="founder-value">🤝 Customer Trust</span>
+          <span class="founder-value">🌿 Purity</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div style="margin-bottom:3rem">
+      <div class="section-label">Contact Us</div>
+      <h2>Let's Work Together</h2>
+      <p class="section-intro">Reach out for product enquiries, bulk orders, or to learn more about our range. We'd love to hear from you.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info">
+          <div class="contact-item fade-up">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <h4>Factory Address</h4>
+              <p>Chincholi MIDC,<br>Solapur – 413 255,<br>Maharashtra, India</p>
+            </div>
+          </div>
+          <div class="contact-item fade-up">
+            <div class="contact-item-icon">👤</div>
+            <div>
+              <h4>Managing Director</h4>
+              <p>Keshav Vyas<br>Founder, Sunpure Med</p>
+            </div>
+          </div>
+          <div class="contact-item fade-up">
+            <div class="contact-item-icon">📧</div>
+            <div>
+              <h4>Email</h4>
+              <p>info@sunpuremed.com<br>sales@sunpuremed.com</p>
+            </div>
+          </div>
+          <div class="contact-item fade-up">
+            <div class="contact-item-icon">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <p>+91 XXXXX XXXXX</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fade-up">
+        <div class="contact-form">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--navy);margin-bottom:1.5rem">Send an Enquiry</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="Your first name" id="fname">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Your last name" id="lname">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="you@example.com" id="email">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX" id="phone">
+          </div>
+          <div class="form-group">
+            <label>Product Interest</label>
+            <select id="product">
+              <option value="">Select a product...</option>
+              <option>Surgical Absorbent Cotton</option>
+              <option>Hospital Cotton Balls</option>
+              <option>Pharmacy Cotton</option>
+              <option>Lab & Diagnostic Cotton</option>
+              <option>Cotton Rolls (Jumbo)</option>
+              <option>Custom OEM Supply</option>
+              <option>General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us about your requirements, quantity needed, etc." id="message"></textarea>
+          </div>
+          <button class="btn-submit" onclick="handleSubmit()">Send Enquiry →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-section">
+  <div class="map-wrapper">
+    <div class="map-placeholder">
+      <div class="map-icon">🗺️</div>
+      <p>Chincholi MIDC, Solapur – 413 255</p>
+      <span>Maharashtra, India</span>
+    </div>
+    <div class="map-pin">
+      <div class="map-pin-dot"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:.5rem">
+        <div class="nav-logo-icon">🧴</div>
+        <div class="nav-logo-text">
+          <strong style="color:white">Sunpure Med</strong>
+          <span>Premium Medical Cotton</span>
+        </div>
+      </div>
+      <p>Manufacturers of Premium Surgical Absorbent Cotton for Medical & Hospital use. Proudly made in Maharashtra, India.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#founder">Leadership</a></li>
+        <li><a href="#quality">Quality</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#products">Surgical Cotton</a></li>
+        <li><a href="#products">Cotton Balls</a></li>
+        <li><a href="#products">Pharmacy Cotton</a></li>
+        <li><a href="#products">OEM Supply</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Location</h4>
+      <ul>
+        <li><a href="#">Chincholi MIDC</a></li>
+        <li><a href="#">Solapur – 413 255</a></li>
+        <li><a href="#">Maharashtra, India</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Sunpure Med. All rights reserved.</span>
+    <span>Made with care in Maharashtra, India 🇮🇳</span>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast"><span>✓</span> Enquiry sent! We'll reach out shortly.</div>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobile() { mobileMenu.classList.remove('open'); }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit() {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!fname || !email) {
+      alert('Please fill in your name and email before submitting.');
+      return;
+    }
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+    ['fname','lname','email','phone','message'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('product').value = '';
+  }
+</script>
+</body>
+</html>
